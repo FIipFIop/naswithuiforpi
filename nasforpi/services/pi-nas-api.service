@@ -1,0 +1,26 @@
+[Unit]
+Description=Pi-NAS FastAPI Backend Service
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi-nas
+Group=pi-nas-users
+WorkingDirectory=/opt/pi-nas/backend
+Environment=PATH=/opt/pi-nas/backend/venv/bin
+ExecStart=/opt/pi-nas/backend/venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+# Security settings
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/pi-nas/data /opt/pi-nas/db /var/log/pi-nas
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
